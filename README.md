@@ -27,3 +27,7 @@ The application should calculate then the general standings of the drivers, gene
 - The application should be developed in Python and is desired to be deployed as a docker container.
 - The database of the application should be stored in PostgreSQL. 
 - The interface could be either a windows application user interface with support for graphs and different inputs, or a web interface.
+
+## AI Disclosure
+
+I'm using a locally deployed instance of Devstral in order to help me in this project. This is done as educational purposes, to better understand Local Agentic Development, and to improve the quality of the project.
