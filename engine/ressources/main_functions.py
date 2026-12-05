@@ -7,7 +7,6 @@ from ressources.classes.Driver import Driver
 from ressources.classes.Constructor import Constructor
 from ressources.classes.Round import Round
 from ressources.classes.Result import Result
-from ressources.helper_functions import convert_time_to_seconds, is_driver_championship_chance, is_constructor_championship_chance,get_previous_points_driver,get_previous_points_constructor, compare_results_H2H, calculate_position_counts, calculate_championship_probability
 from ressources.classes.DriverRanking import DriverRanking
 from ressources.classes.ConstructorRanking import ConstructorRanking
 from ressources.helper_functions import convert_time_to_seconds, is_driver_championship_chance, is_constructor_championship_chance,get_previous_points_driver,get_previous_points_constructor, compare_results_H2H
@@ -253,12 +252,7 @@ def calculate_drivers_h2h_race(sql_connection:sqlite3.Connection,driver_1_trigra
     #Get results for Quali up to last round
     results_driver1: list[Result] = get_race_results_by_driver_fromDB(sql_connection,driver1.car_number)
     results_driver2: list[Result] = get_race_results_by_driver_fromDB(sql_connection,driver2.car_number)
-    championship_chance:bool  = True
-    if ranking["constructor_position"]  > 1:
-        championship_chance  = is_constructor_championship_chance(sql_connection,ranking["points"],round_number)
-    logger.info( f'Adding Ranking for constructor:  {ranking["paddock_number"]} in position  {ranking["constructor_position"]} with  {ranking["points"]} after round No.  {round_number}. Championship chances:  {championship_chance}.')
-    constructor_ranking:ConstructorRanking  = ConstructorRanking(round_number,ranking["paddock_number"],ranking["constructor_position"],ranking["points"],championship_chance)
-    constructor_ranking.add_to_db(sql_connection)
+        
     #Compare results
     driver1_ahead_counter, driver2_ahead_counter, comparable_sessions_counter, time_delta_average = compare_results_H2H(driver1,driver2,results_driver1,results_driver2)
     

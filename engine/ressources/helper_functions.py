@@ -7,8 +7,7 @@ from ressources.classes.Result import Result
 from ressources.database_functions_sqlite3 import get_points_by_driver_ranking_fromDB, get_points_by_constructors_ranking_fromDB,get_done_races_fromDB,get_done_sprints_fromDB,get_points_of_P1_Driver_fromDB, get_points_of_P1_Constructor_fromDB
 from ressources.constants import RACE_POINTS, SPRINT_POINTS, TOTAL_RACES, TOTAL_SPRINTS, MAX_POINTS_RACE_CONSTRUCTOR, MAX_POINTS_RACE_DRIVER, MAX_POINTS_SPRINT_CONSTRUCTOR, MAX_POINTS_SPRINT_DRIVER, LOG_FILE, LOG_FORMAT
 
-
-logger  = logging.getLogger(__name__)
+logger = logging.getLogger(__name__)
 logging.basicConfig(filename=LOG_FILE, level=logging.INFO, format=LOG_FORMAT)
 
 def convert_time_to_seconds(time_string:str) -> float:
@@ -201,51 +200,3 @@ def compare_results_H2H(driver1: Driver,driver2: Driver,results_driver1: list[Re
     time_delta_average: float = time_delta_sum / time_delta_count
 
     return driver1_ahead_counter, driver2_ahead_counter, comparable_sessions_counter, time_delta_average
-
-def calculate_position_counts(results: list) -> Dict[str, int]:
-    """
-    Calculate position counts from race results.
-    Returns a dictionary with counts for positions p1-22, dnf, and dsq.
-    """
-    position_counts = {
-        'p1': 0, 'p2': 0, 'p3': 0, 'p4': 0, 'p5': 0, 'p6': 0, 'p7': 0, 'p8': 0,
-        'p9': 0, 'p10': 0, 'p11': 0, 'p12': 0, 'p13': 0, 'p14': 0, 'p15': 0,
-        'p16': 0, 'p17': 0, 'p18': 0, 'p19': 0, 'p20': 0, 'p21': 0, 'p22': 0,
-        'dnf': 0, 'dsq': 0
-    }
-    
-    for result in results:
-        position = result.car_position
-        if position == 'DNF':
-            position_counts['dnf'] += 1
-        elif position == 'DSQ':
-            position_counts['dsq'] += 1
-        elif position == 'DNS':
-            position_counts['dnf'] += 1
-        elif position.isdigit():
-            pos_num = int(position)
-            if 1 <= pos_num <= 22:
-                position_counts[f'p{pos_num}'] += 1
-    
-    return position_counts
-
-
-def calculate_championship_probability(points: int, position: int, total_races: int, total_sprints: int) -> int:
-    """
-    Calculate championship probability based on current points and position.
-    This is a placeholder function that returns a simple probability.
-    In a real implementation, this would use statistical analysis.
-    """
-    # Simple probability calculation based on position
-    if position == 1:
-        return 70
-    elif position == 2:
-        return 50
-    elif position == 3:
-        return 30
-    elif position <= 5:
-        return 15
-    elif position <= 10:
-        return 5
-    else:
-        return 1

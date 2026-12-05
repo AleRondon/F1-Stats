@@ -6,9 +6,9 @@ from ressources.classes.Driver import Driver
 from ressources.classes.DriverRanking import DriverRanking
 from ressources.classes.Result import Result
 from ressources.classes.Round import Round
+from ressources.constants import LOG_FILE,LOG_FORMAT,TOTAL_RACES,TOTAL_SPRINTS
 
-from ressources.constants import LOG_FILE,LOG_Format,Total_Races,Total_Sprints
-
+logger = logging.getLogger(__name__)
 logging.basicConfig(filename=LOG_FILE, level=logging.INFO, format=LOG_FORMAT)
 
 #############################################################################
@@ -340,13 +340,13 @@ def get_points_of_P1_Driver_fromDB(sql_connection:sqlite3.Connection,round_numbe
 ####                       Constructors's Rankings                       ####
 #############################################################################
 
-def add_constructor_ranking_toDB(sql_connection:sqlite3.Connection, constructor_ranking:ConstructorRanking)  -> None:
-     '''Adds a new constructor' s ranking into the Constructors Ranking Table of the Database'''
-     logger.info(f'Adding ranking to DB for constructor:  {constructor_ranking.paddock_number} in position  {constructor_ranking.constructor_position} with {constructor_ranking.constructor_points} after round No. {constructor_ranking.round_number}. Championship chances:  {constructor_ranking.championship_chance}.')
-     sql_cursor  = sql_connection.cursor()
-     sql_cursor.execute('''INSERT INTO ConstructorsRanking  (round_ number, paddock_ number, constructor_ position, constructor_ points, championship_ chance, championship_ probability, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13, p14, p15, p16, p17, p18, p19, p20, p21, p22, dnf, dsq) VALUES  (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(constructor_ranking.round_number, constructor_ranking.paddock_number, constructor_ranking.constructor_position, constructor_ranking.constructor_points, constructor_ranking.championship_chance, constructor_ranking.championship_probability, constructor_ranking.p1, constructor_ranking.p2, constructor_ranking.p3, constructor_ranking.p4, constructor_ranking.p5, constructor_ranking.p6, constructor_ranking.p7, constructor_ranking.p8, constructor_ranking.p9, constructor_ranking.p10, constructor_ranking.p11, constructor_ranking.p12, constructor_ranking.p13, constructor_ranking.p14, constructor_ranking.p15, constructor_ranking.p16, constructor_ranking.p17, constructor_ranking.p18, constructor_ranking.p19, constructor_ranking.p20, constructor_ranking.p21, constructor_ranking.p22, constructor_ranking.dnf, constructor_ranking.dsq,))
-     sql_connection.commit()
-     logger.info(f'Ranking added to DB for constructor: {constructor_ranking.paddock_number} in position {constructor_ranking.constructor_position} with {constructor_ranking.constructor_points} after round No. {constructor_ranking.round_number}. Championship chances: {constructor_ranking.championship_chance}.')
+def add_constructor_ranking_toDB(sql_connection:sqlite3.Connection,constructor_ranking:ConstructorRanking) -> None:
+    '''Adds a new constructor's ranking into the Constructors Ranking Table of the Database'''
+    logger.info(f'Adding ranking to DB for constructor: {constructor_ranking.paddock_number} in position {constructor_ranking.constructor_position} with {constructor_ranking.constructor_points} after round No. {constructor_ranking.round_number}. Championship chances: {constructor_ranking.championship_chance}.')
+    sql_cursor = sql_connection.cursor()
+    sql_cursor.execute('''INSERT INTO ConstructorsRanking (round_number,paddock_number,constructor_position,constructor_points,championship_chance) VALUES (?,?,?,?,?)''',(constructor_ranking.round_number,constructor_ranking.paddock_number,constructor_ranking.constructor_position,constructor_ranking.constructor_points,constructor_ranking.championship_chance,))
+    sql_connection.commit()
+    logger.info(f'Ranking added to DB for constructor: {constructor_ranking.paddock_number} in position {constructor_ranking.constructor_position} with {constructor_ranking.constructor_points} after round No. {constructor_ranking.round_number}. Championship chances: {constructor_ranking.championship_chance}.')
     
 def get_points_by_constructors_ranking_fromDB(sql_connection:sqlite3.Connection,round_number:int,paddock_number:int) -> int:
     '''Fetches a constructors points from the ranking for an specific round from the Constructors Ranking Table of the Database'''
@@ -365,13 +365,3 @@ def get_points_of_P1_Constructor_fromDB(sql_connection:sqlite3.Connection,round_
     points = sql_cursor.fetchone()[0]
     logger.info(f'Retrieved {points} points for constructor in P1 by round No. {round_number}')
     return points
-#############################################################################
-####                       Driver's Rankings                              ####
-#############################################################################
-
-def add_drivers_ranking_toDB(sql_connection:sqlite3.Connection,driver_ranking:DriverRanking) -> None:
-    '''Adds a new driver's ranking into the Drivers Ranking Table of the Database'''
-    sql_cursor = sql_connection.cursor()
-    sql_cursor.execute('''INSERT INTO DriversRanking (round_number,car_number,car_position,car_points,championship_chance,championship_probability,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,dnf,dsq) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)''',(driver_ranking.round_number,driver_ranking.car_number,driver_ranking.car_position,driver_ranking.car_points,driver_ranking.championship_chance,driver_ranking.championship_probability,driver_ranking.p1,driver_ranking.p2,driver_ranking.p3,driver_ranking.p4,driver_ranking.p5,driver_ranking.p6,driver_ranking.p7,driver_ranking.p8,driver_ranking.p9,driver_ranking.p10,driver_ranking.p11,driver_ranking.p12,driver_ranking.p13,driver_ranking.p14,driver_ranking.p15,driver_ranking.p16,driver_ranking.p17,driver_ranking.p18,driver_ranking.p19,driver_ranking.p20,driver_ranking.p21,driver_ranking.p22,driver_ranking.dnf,driver_ranking.dsq,))
-    sql_connection.commit()
-    logger.info(f'Ranking added to DB for car: {driver_ranking.car_number} in position {driver_ranking.car_position} with {driver_ranking.car_points} after round No. {driver_ranking.round_number}. Championship chances: {driver_ranking.championship_chance}.')
