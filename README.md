@@ -30,4 +30,4 @@ The application should calculate then the general standings of the drivers, gene
 
 ## AI Disclosure
 
-I'm using a locally deployed instance of Devstral in order to help me in this project. This is done as educational purposes, to better understand Local Agentic Development, and to improve the quality of the project.
+I'm using a locally deployed instance of Mistral (devstral-small-2) in order to help me in this project. This is done for educational purposes, to better understand Local Agentic Development, and to improve the quality of the project.
