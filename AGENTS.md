@@ -10,7 +10,18 @@
 - Do not invent APIs or dependencies.
 - Prefer small, testable diffs.
 - Call out assumptions and missing context.
+- Before executing any task, create a detailed plan file in the `agents` folder (e.g., `iteration-plan.md`) that includes:
+    - List of actions to be performed
+    - Status tracking for each action
+    - Ability to divide work into smaller sessions
 
 ## Context
-- Use only files referenced in the prompt unless told otherwise.
 - For large changes, propose a plan before editing.
+- The plan should be created collaboratively to ensure alignment on scope and approach.
+- Use the plan to track progress and divide work into manageable sessions.
+
+## Context
+- For large changes, propose a plan before editing.
+- The plan should be created collaboratively to ensure alignment on scope and approach.
+- Use the plan to track progress and divide work into manageable sessions.
+
